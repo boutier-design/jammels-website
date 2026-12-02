@@ -254,7 +254,69 @@ p, li { text-wrap: pretty; }
 .feature-body .eyebrow { color: rgba(255,255,255,.8); }
 @media (max-width: 760px) { .feature { grid-template-columns: 1fr; } .feature-media img { min-height: 0; aspect-ratio: 3 / 2; } .feature-body { padding: var(--space-l) var(--space-m); } }
 
-/* dienstpagina */
+/* ---------------------------------------------------------------- dienstpagina: omslag en verhaal */
+/* Volgt de opbouw van Sabines eigen pagina's: grote foto, dan tekst en foto's om en om. */
+.cover { position: relative; display: grid; align-items: end; min-height: clamp(32rem, 82svh, 52rem); color: #fff; background: #1d1d1b; overflow: hidden; }
+.cover-photo { position: absolute; inset: 0; }
+.cover-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.cover-photo::after { content: ""; position: absolute; inset: 0; background: rgba(20, 20, 18, .4); }
+.cover-body { position: relative; display: grid; gap: var(--space-m); justify-items: start; padding-block: calc(var(--header-h) + var(--space-xl)) var(--space-xl); }
+.cover-body > .text-l { max-width: 34rem; color: rgba(255, 255, 255, .92); }
+.cover .crumbs { margin-bottom: 0; color: rgba(255, 255, 255, .8); }
+@media (max-width: 760px) { .cover { min-height: 78svh; } }
+
+.story { display: grid; gap: var(--space-xl); padding-block: var(--space-xl); }
+.story-block--photos + .story-block--photos { margin-top: calc(var(--space-s) - var(--space-xl)); }
+.story > .story-band:first-child { margin-top: calc(-1 * var(--space-xl)); }
+.story + .section:not(.section--surface) { padding-top: 0; }
+
+.zoom { display: block; width: 100%; padding: 0; border: 0; background: var(--surface); border-radius: var(--radius); overflow: hidden; cursor: zoom-in; }
+.zoom img { width: 100%; height: 100%; object-fit: cover; transition: opacity .3s; }
+.zoom:hover img { opacity: .9; }
+.gallery .zoom img { height: auto; }
+
+/* tekst naast een foto */
+.story-media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-l) var(--space-xl); align-items: center; }
+.story-media-img { grid-area: 1 / 2; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
+.story-media-img img { width: 100%; height: 100%; object-fit: cover; }
+.story-media.is-portrait .story-media-img { aspect-ratio: 4 / 5; max-width: 30rem; justify-self: end; }
+.story-media-body { grid-area: 1 / 1; display: grid; gap: var(--space-m); justify-items: start; max-width: 36rem; }
+.story-media-body .list-plain { width: 100%; }
+.story-media--left .story-media-img { grid-column: 1; justify-self: start; }
+.story-media--left .story-media-body { grid-column: 2; }
+
+/* rij foto's in gelijke maat */
+.story-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-s); }
+.story-row--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.story-row .zoom { aspect-ratio: 3 / 2; }
+.story-row.is-portrait .zoom { aspect-ratio: 2 / 3; }
+
+/* tekst gecentreerd op een vlak */
+.story-band { padding-block: var(--space-xl); background: var(--surface); }
+.story-band-inner { display: grid; gap: var(--space-m); justify-items: center; max-width: 44rem; text-align: center; }
+
+/* brede foto */
+.story-wide .zoom { aspect-ratio: 16 / 9; }
+
+/* tekst met drie foto's */
+.story-trio { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--space-l) var(--space-xl); align-items: center; }
+.story-trio-body { display: grid; gap: var(--space-m); justify-items: start; }
+.story-trio-imgs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--space-s); align-items: end; }
+.story-trio-imgs figure { aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
+.story-trio-imgs figure:nth-child(2) { aspect-ratio: 2 / 3; }
+.story-trio-imgs img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 760px) {
+  .story-media, .story-trio { grid-template-columns: 1fr; }
+  .story-media-img, .story-media--left .story-media-img { grid-area: 1 / 1; justify-self: stretch; max-width: none; }
+  .story-media-body, .story-media--left .story-media-body { grid-area: 2 / 1; }
+  .story-row, .story-row--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); }
+  .story-block--photos + .story-block--photos { margin-top: calc(var(--space-xs) - var(--space-xl)); }
+  .story-wide .zoom { aspect-ratio: 3 / 2; }
+  .story-trio-imgs { order: -1; gap: var(--space-xs); }
+}
+
+/* paginakop (prijzen, contact, over mij) */
 .page-hero { padding-top: var(--space-xl); padding-bottom: var(--space-l); }
 .crumbs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: var(--space-m); font-size: var(--text-s); color: var(--muted); }
 .crumbs a { text-decoration: none; }
@@ -262,14 +324,10 @@ p, li { text-wrap: pretty; }
 .crumbs li + li::before { content: "/"; margin-right: 0.4rem; opacity: .6; }
 .page-hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-l) var(--space-xl); align-items: end; }
 .page-hero-grid .lead { display: grid; gap: var(--space-m); justify-items: start; }
-.page-hero-media { margin-top: var(--space-l); aspect-ratio: 21 / 9; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
-.page-hero-media img { width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 760px) { .page-hero-grid { grid-template-columns: 1fr; gap: var(--space-m); } .page-hero-media { aspect-ratio: 4 / 3; } }
+@media (max-width: 760px) { .page-hero-grid { grid-template-columns: 1fr; gap: var(--space-m); } }
 
 .gallery { columns: 3 18rem; column-gap: var(--space-s); }
 .gallery button { display: block; width: 100%; margin: 0 0 var(--space-s); padding: 0; border: 0; background: var(--surface); border-radius: var(--radius); overflow: hidden; cursor: zoom-in; break-inside: avoid; }
-.gallery img { width: 100%; transition: opacity .3s; }
-.gallery button:hover img { opacity: .9; }
 @media (max-width: 600px) { .gallery { columns: 2; column-gap: var(--space-xs); } .gallery button { margin-bottom: var(--space-xs); } }
 
 .split { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--space-l) var(--space-xl); align-items: start; }
@@ -285,10 +343,6 @@ p, li { text-wrap: pretty; }
 .other { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
 .other a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: 0.95rem; background: #fff; transition: border-color .2s, color .2s; }
 .other a:hover { border-color: var(--brand); color: var(--brand-dark); }
-
-.media-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-s); }
-.media-pair figure { aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius); }
-.media-pair img { width: 100%; height: 100%; object-fit: cover; }
 
 /* contact / cta */
 .cta { background: var(--brand); color: var(--on-brand); }
@@ -347,35 +401,9 @@ p, li { text-wrap: pretty; }
   *, *::before, *::after { transition: none !important; }
 }
 
-/* ---------------------------------------------------------------- hero-varianten */
+/* ---------------------------------------------------------------- homepage-hero */
 
-/* A: foto over de volle breedte, licht tekstpaneel dat over de onderrand valt */
-.hero-a { padding-bottom: var(--space-l); }
-.hero-a-photo { height: clamp(30rem, calc(92svh - var(--header-h)), 56rem); overflow: hidden; background: var(--surface); }
-.hero-a-photo img { transform-origin: 50% 30%; height: 106% !important; margin-top: -3%; }
-.hero-a-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
-.hero-a-panel { position: relative; display: grid; gap: var(--space-m); justify-items: start; max-width: 38rem; margin-top: calc(-1 * clamp(9rem, 6rem + 8vw, 15rem)); padding: var(--space-l) var(--space-l) 0 0; background: var(--bg); }
-.hero-a-panel::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 50vw; background: var(--bg); }
-@media (max-width: 760px) {
-  .hero-a-photo { height: 62svh; min-height: 22rem; }
-  .hero-a-panel { width: 88%; margin-top: -4.5rem; padding: var(--space-m) var(--space-m) 0 0; }
-}
-
-/* B: gesplitst, saliegroen vlak links, foto tot aan de schermrand rechts */
-.hero-b { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: clamp(34rem, calc(100svh - var(--header-h)), 58rem); background: var(--brand); color: var(--on-brand); }
-.hero-b-body { display: grid; align-items: center; padding: var(--space-xl) var(--space-xl) var(--space-xl) max(var(--gutter), calc((100vw - var(--max)) / 2)); }
-.hero-b-inner { display: grid; gap: var(--space-m); justify-items: start; max-width: 34rem; }
-.hero-b .eyebrow { color: rgba(255, 255, 255, .8); }
-.hero-b-photo { position: relative; overflow: hidden; }
-.hero-b-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-@media (max-width: 960px) { .hero-b { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .hero-b-body { padding-right: var(--space-l); } }
-@media (max-width: 760px) {
-  .hero-b { grid-template-columns: 1fr; min-height: 0; }
-  .hero-b-photo { order: -1; height: 58svh; min-height: 22rem; }
-  .hero-b-body { padding: var(--space-l) var(--gutter) var(--space-xl); }
-}
-
-/* C: volledig scherm, menu erover, groot logo zoals op de huidige site */
+/* volledig scherm, menu erover, groot logo zoals op de huidige site */
 .hero-c { position: relative; display: grid; align-items: end; min-height: max(36rem, 100svh); max-height: 70rem; color: #fff; background: #1d1d1b; overflow: hidden; }
 .hero-c-photo { position: absolute; inset: 0; }
 .hero-c-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
@@ -386,26 +414,18 @@ p, li { text-wrap: pretty; }
 .hero-c-title { max-width: 30rem; font-weight: 500; }
 @media (max-width: 760px) { .hero-c { min-height: 88svh; } .hero-c-photo img { object-position: 62% 40%; } }
 
-/* menu over de foto bij variant C */
+/* menu over de foto (homepage en dienstpagina's) */
 .has-hero-overlay .site-header { position: fixed; left: 0; right: 0; transition: background-color .25s, border-color .25s; }
 .has-hero-overlay:not(.menu-open) .site-header:not(.is-scrolled):not(.mega-open) { background: transparent; }
 .has-hero-overlay:not(.menu-open) .site-header:not(.is-scrolled):not(.mega-open) .logo,
 .has-hero-overlay:not(.menu-open) .site-header:not(.is-scrolled):not(.mega-open) .menu-toggle,
 .has-hero-overlay:not(.menu-open) .site-header:not(.is-scrolled):not(.mega-open) .nav-list > li > .nav-link { color: #fff; }
 .has-hero-overlay:not(.menu-open) .site-header:not(.is-scrolled):not(.mega-open) .nav > .btn { background: #fff; border-color: #fff; color: var(--brand-dark); }
-.has-hero-overlay:not(.menu-open) .site-header:not(.is-scrolled):not(.mega-open) .logo { visibility: hidden; }
+/* op de homepage staat het grote logo in de foto, dan het kleine logo verbergen */
+.hide-header-logo:not(.menu-open) .site-header:not(.is-scrolled):not(.mega-open) .logo { visibility: hidden; }
 @media (max-width: 960px) {
   .has-hero-overlay .nav-list > li > .nav-link { color: var(--ink) !important; }
 }
-
-/* keuzebalk voor de varianten (alleen in het voorstel) */
-.variant-switch { position: fixed; left: 50%; bottom: 1rem; z-index: 60; transform: translateX(-50%); display: flex; align-items: center; gap: 0.25rem; padding: 0.35rem 0.4rem 0.35rem 0.9rem; background: var(--ink); color: #fff; border-radius: 999px; font-size: var(--text-s); box-shadow: 0 6px 20px rgba(0, 0, 0, .18); white-space: nowrap; }
-.variant-switch span { margin-right: 0.35rem; opacity: .75; }
-.variant-switch a { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; color: #fff; text-decoration: none; font-weight: 500; }
-.variant-switch a:hover { background: rgba(255, 255, 255, .15); }
-.variant-switch a[aria-current="page"] { background: #fff; color: var(--ink); }
-.variant-switch em { font-style: normal; margin: 0 0.6rem 0 0.35rem; opacity: .75; }
-@media (max-width: 600px) { .variant-switch em { display: none; } }
 
 /* contactpagina */
 .contact-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: var(--space-xl); align-items: start; }

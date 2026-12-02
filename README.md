@@ -18,10 +18,9 @@ python3 -m http.server 8411
 
 ## Structuur
 
-- `index.html`: homepage met hero-variant A (intro, diensten, beeldmozaïek, over mij, werkwijze, prijsindicatie, samenwerkingen, contact)
-- `varianten/a|b|c/`: dezelfde homepage met drie hero-varianten en een keuzebalk, alleen voor het voorstel
+- `index.html`: homepage met de hero op volledig scherm (menu over de foto, groot wit logo; door Sabine gekozen, was variant C), daarna intro, diensten, beeldmozaïek, over mij, werkwijze, prijsindicatie, samenwerkingen, contact
 - `over-mij/` en `contact/`: losse pagina's, zoals op de huidige site
-- `<dienst>/index.html`: acht dienstpagina's uit één sjabloon
+- `<dienst>/index.html`: acht dienstpagina's. Elke pagina volgt de opbouw van Sabines eigen pagina: een grote omslagfoto met kop en knop, daarna haar afwisseling van tekst en foto's in haar volgorde (`story` per dienst in `build.py`, blokken `media`, `row`, `cols`, `band`, `wide`, `trio`, `gallery`, `logos`). Daaronder prijzen, trouwalbum (bruiloft), "Ook interessant" en contact. Alle foto's in rijen, kolommen en galerijen openen in de lightbox.
 - `prijzen/index.html`: alle pakketten
 - `assets/site.css`: alle stijl, met tokens bovenaan
 - `assets/site.js`: menu, megamenu (hover en klik), lightbox en de animaties

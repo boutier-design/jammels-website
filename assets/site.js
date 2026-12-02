@@ -73,15 +73,15 @@
     const ease = 'power2.out';
 
     // binnenkomst bovenaan de pagina
-    const heroImg = document.querySelector('.hero-a-photo img, .hero-b-photo img, .hero-c-photo img, .page-hero-media img');
+    const heroImg = document.querySelector('.hero-c-photo img, .cover-photo img');
     if (heroImg) G.fromTo(heroImg, { scale: 1.07 }, { scale: 1, duration: 1.8, ease: 'power2.out', clearProps: 'transform' });
-    const heroText = document.querySelectorAll('.hero-a-panel > *, .hero-b-inner > *, .hero-c-body > *, .page-hero .crumbs, .page-hero-grid > *, .about--page .about-body > *');
+    const heroText = document.querySelectorAll('.hero-c-body > *, .cover-body > *, .page-hero .crumbs, .page-hero-grid > *, .about--page .about-body > *');
     if (heroText.length) G.from(heroText, { autoAlpha: 0, y: 22, duration: 0.9, stagger: 0.08, ease, delay: 0.15, clearProps: 'all' });
     const heroMedia = document.querySelectorAll('.about--page .about-media, .contact-media');
     if (heroMedia.length) G.from(heroMedia, { autoAlpha: 0, y: 30, duration: 1, ease, delay: 0.25, clearProps: 'all' });
 
     // rustig omhoog faden bij het scrollen, per groep een klein beetje na elkaar
-    const sel = ['[data-reveal]', '.tile', '.mosaic figure', '.gallery button', '.price-card', '.price-teaser a', '.logos li', '.trio figure', '.contact-list li', '.other a', '.feature'];
+    const sel = ['[data-reveal]', '.tile', '.mosaic figure', '.gallery button', '.story-row .zoom', '.story-wide .zoom', '.story-trio figure', '.price-card', '.price-teaser a', '.logos li', '.trio figure', '.contact-list li', '.other a', '.feature'];
     const items = [...new Set(document.querySelectorAll(sel.join(',')))].filter(el => !el.closest('.site-header') && !el.closest('.about--page') && !el.classList.contains('contact-media'));
     G.set(items, { autoAlpha: 0, y: 26 });
     window.ScrollTrigger.batch(items, {
@@ -89,24 +89,20 @@
       once: true,
       onEnter: batch => {
         G.to(batch, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.07, ease, overwrite: true, clearProps: 'transform' });
-        const imgs = batch.filter(el => el.matches('.mosaic figure, .tile, .trio figure, .gallery button')).map(el => el.querySelector('img')).filter(Boolean);
+        const imgs = batch.filter(el => el.matches('.mosaic figure, .tile, .trio figure, .gallery button, .story-row .zoom, .story-wide .zoom, .story-trio figure, .story-media-img')).map(el => el.querySelector('img')).filter(Boolean);
         if (imgs.length) G.fromTo(imgs, { scale: 1.08 }, { scale: 1, duration: 1.4, stagger: 0.07, ease: 'power2.out', clearProps: 'transform' });
       },
     });
 
-    // de foto in hero A beweegt heel licht mee met scrollen
-    const heroA = document.querySelector('.hero-a-photo img');
-    if (heroA) G.to(heroA, { yPercent: 2.5, ease: 'none', scrollTrigger: { trigger: '.hero-a', start: 'top top', end: 'bottom top', scrub: true } });
-
     window.addEventListener('load', () => window.ScrollTrigger.refresh());
   }
 
-  // lightbox voor galerijen
+  // lightbox voor alle vergrootbare foto's
   const dlg = document.getElementById('lightbox');
   if (dlg) {
     const img = dlg.querySelector('img');
     const count = dlg.querySelector('.lb-count');
-    const buttons = [...document.querySelectorAll('.gallery button')];
+    const buttons = [...document.querySelectorAll('button[data-full]')];
     let i = 0;
     const show = n => {
       i = (n + buttons.length) % buttons.length;

@@ -72,6 +72,15 @@ def im(page, idx):
 
 
 # ---------------------------------------------------------------- diensten
+# Elke dienstpagina volgt de opbouw van Sabines eigen pagina: een grote omslagfoto,
+# daarna haar afwisseling van tekst en foto's ("story"), in haar volgorde.
+# Bloksoorten: media (tekst naast foto), row (rij foto's, gelijke maat), cols (kolommen
+# met foto's in eigen verhouding), band (tekst gecentreerd op een vlak), wide (brede foto),
+# trio (tekst met drie foto's), gallery (galerij met lightbox), logos (samenwerkingen).
+def R(page, *idx):
+    return [(page, i) for i in idx]
+
+
 SERVICES = [
     {
         "slug": "bruiloftfotografie",
@@ -81,14 +90,17 @@ SERVICES = [
         "desc": "Bruiloftfotografie door Sabine Henzing: ongedwongen, op de achtergrond en met oog voor elk detail. Pakketten vanaf € 1.299,99, ook met luxe trouwalbum.",
         "tile": ("weddings", 1),
         "tile_text": "Jullie dag zoals hij echt was",
-        "hero": ("weddings", 8),
+        "cover": ("weddings", 0),
         "lead": "Op jullie trouwdag leg ik de momenten vast zoals ze echt zijn: de emoties, de sfeer en alle kleine details die samen het verhaal van de dag vormen.",
-        "gallery": "weddings",
-        "about_h": "Meer dan alleen de fotograaf",
-        "about": [
-            "Ik werk ongedwongen en zoveel mogelijk op de achtergrond, zodat jullie volop kunnen genieten.",
-            "Tegelijk let ik op de kleine dingen die het verschil maken: een stropdas die net even rechtgezet moet worden, een plukje haar dat uit model raakt of een jurk die nog mooi moet vallen. Kleine extra's die zorgen voor rust en voor foto's die kloppen tot in detail.",
-            "Met oog voor momenten én mensen vertel ik het verhaal van jullie bruiloft in beelden: puur, persoonlijk en precies zoals jullie het hebben beleefd. Zo blijven niet alleen de herinneringen, maar ook het gevoel van de dag bewaard.",
+        "story": [
+            ("media", {"img": ("weddings", 1), "side": "right", "big": True,
+                       "h": "Ik werk ongedwongen en zoveel mogelijk op de achtergrond, zodat jullie volop kunnen genieten"}),
+            ("row", R("weddings", 2, 3, 4, 5, 6, 7)),
+            ("band", {"h": "Tegelijk ben ik meer dan alleen de fotograaf", "p": [
+                "Ik let op de kleine dingen die het verschil maken: een stropdas die net even rechtgezet moet worden, een plukje haar dat uit model raakt of een jurk die nog mooi moet vallen. Kleine extra's die zorgen voor rust en voor foto's die kloppen tot in detail.",
+                "Met oog voor momenten én mensen vertel ik het verhaal van jullie bruiloft in beelden: puur, persoonlijk en precies zoals jullie het hebben beleefd. Zo blijven niet alleen de herinneringen, maar ook het gevoel van de dag bewaard.",
+            ]}),
+            ("cols", R("weddings", 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)),
         ],
         "prices": "bruiloft",
         "album": True,
@@ -102,14 +114,17 @@ SERVICES = [
         "desc": "Portretfotografie in de eigen fotostudio van Jammel'S in Wassenaar of op locatie. Persoonlijk, warm en helemaal jij. Portretshoot vanaf € 129,99.",
         "tile": ("studios", 10),
         "tile_text": "Portretten in mijn studio in Wassenaar",
-        "hero": None,
-        "lead": "Voor mij gaat portretfotografie verder dan een mooie foto. Het gaat om wie jij bent, wat je wilt uitstralen en hoe je je van nature laat zien.",
-        "gallery": "studios",
-        "about_h": "Ontspannen in mijn studio in Wassenaar",
-        "about": [
-            "Ik zorg voor een ontspannen en persoonlijke setting, zodat je jezelf kunt zijn voor de camera.",
-            "Tijdens de shoot let ik niet alleen op licht en compositie, maar ook op de kleine details die het verschil maken: een houding die kracht geeft, een blik die klopt, een glimlach die écht voelt. Juist die momenten maken een portret persoonlijk en tijdloos.",
-            "Of het nu gaat om een zakelijk profiel, personal branding of een puur persoonlijk portret: mijn doel is altijd hetzelfde. Beelden die jouw karakter en uitstraling laten zien, warm, authentiek en helemaal jij.",
+        "cover": ("studios", 0),
+        "lead": "Portretten in mijn eigen fotostudio in Wassenaar, of op een locatie die bij jou past.",
+        "story": [
+            ("media", {"img": ("studios", 1), "side": "right",
+                       "h": "Voor mij gaat portretfotografie verder dan alleen een mooie foto", "p": [
+                "Het gaat om wie jij bent, wat je wilt uitstralen en hoe je je van nature laat zien. Daarom zorg ik voor een ontspannen en persoonlijke setting, zodat je jezelf kunt zijn voor de camera.",
+                "Tijdens de shoot let ik niet alleen op licht en compositie, maar ook op de kleine details die het verschil maken: een houding die kracht geeft, een blik die klopt, een glimlach die écht voelt.",
+                "Het zijn juist die momenten die een portret persoonlijk en tijdloos maken. Of het nu gaat om een zakelijk profiel, personal branding of een puur persoonlijk portret.",
+                "Mijn doel is altijd hetzelfde: beelden die jouw karakter en uitstraling laten zien, warm, authentiek en helemaal jij.",
+            ]}),
+            ("gallery", R("studios", *range(2, 14))),
         ],
         "prices": "studio",
     },
@@ -121,13 +136,14 @@ SERVICES = [
         "desc": "Eventfotografie door Sabine Henzing. Van bruisende evenementen tot intieme bijeenkomsten: spontaan en ongedwongen vastgelegd. Vraag een offerte aan.",
         "tile": ("events", 1),
         "tile_text": "Van festival tot intieme bijeenkomst",
-        "hero": ("events", 5),
-        "lead": "Elk evenement heeft zijn eigen verhaal. En dat verhaal verdient het om vastgelegd te worden.",
-        "gallery": "events",
-        "about_h": "Spontaan en ongedwongen",
-        "about": [
-            "Elk evenement heeft zijn eigen sfeer, energie en bijzondere momenten. Met oog voor detail en emotie leg ik alles spontaan en ongedwongen vast.",
-            "Van bruisende evenementen tot intieme bijeenkomsten, groot of klein.",
+        "cover": ("events", 0),
+        "lead": "Van bruisende evenementen tot intieme bijeenkomsten, groot of klein.",
+        "story": [
+            ("media", {"img": ("events", 1), "side": "left",
+                       "h": "Elk evenement heeft zijn eigen verhaal. En dat verhaal verdient het om vastgelegd te worden", "p": [
+                "Elk evenement heeft zijn eigen sfeer, energie en bijzondere momenten. Met oog voor detail en emotie leg ik alles spontaan en ongedwongen vast.",
+            ]}),
+            ("gallery", R("events", *range(2, 15))),
         ],
         "prices": None,
     },
@@ -139,16 +155,22 @@ SERVICES = [
         "desc": "Een creatieve themashoot met een eigen concept, van kostuum tot locatie. Een tikkeltje gek, lekker anders en vooral uniek. Vanaf € 259,70.",
         "tile": ("themas", 4),
         "tile_text": "Een tikkeltje gek en vooral uniek",
-        "hero": ("themas", 0),
-        "lead": "Themafotografie draait voor mij om creativiteit, sfeer en verhalen die tot leven komen in beeld.",
-        "gallery": "themas",
-        "about_h": "Samen bedenken we het concept",
-        "about": [
-            "Samen bedenken we een concept dat past bij jullie idee, stijl of speciale gelegenheid, en ik help jullie het tot in detail vorm te geven.",
-            "Tijdens de shoot zorg ik voor een ontspannen sfeer en let ik op alles wat het verhaal versterkt: licht, compositie, houding en kleine details die het thema laten spreken.",
-            "Of het nu gaat om een creatieve shoot, een speciale gebeurtenis of gewoon voor de fun: themafotografie is een kans om te experimenteren, te spelen en iets unieks vast te leggen dat helemaal bij jullie past.",
+        "cover": ("themas", 0),
+        "lead": "Een creatieve fotoshoot met een eigen concept, van kostuum tot locatie.",
+        "story": [
+            ("media", {"img": ("themas", 1), "side": "left",
+                       "h": "Themafotografie draait voor mij om creativiteit, sfeer en verhalen die tot leven komen in beeld", "p": [
+                "Samen bedenken we een concept dat past bij jullie idee, stijl of speciale gelegenheid, en ik help jullie het tot in detail vorm te geven.",
+                "Tijdens de shoot zorg ik voor een ontspannen sfeer en let ik op alles wat het verhaal versterkt: licht, compositie, houding en kleine details die het thema laten spreken. Zo ontstaan beelden die persoonlijk, uniek en tijdloos zijn, foto's die het verhaal vertellen zoals jullie het willen laten zien.",
+                "Of het nu gaat om een creatieve shoot, een speciale gebeurtenis of gewoon voor de fun: themafotografie is een kans om te experimenteren, te spelen en iets unieks vast te leggen dat helemaal bij jullie past.",
+            ]}),
+            ("cols", R("themas", 2, 3, 4, 5, 6, 7)),
+            ("wide", ("themas", 8)),
+            ("trio", {"h": "Ontdek de mogelijkheden",
+                      "quote": "Een tikkeltje gek, lekker anders en vooral uniek! Ik weet de juiste adresjes om jouw fotoshoot compleet te maken.",
+                      "imgs": R("themas", 9, 10, 11)}),
+            ("row", R("themas", 12, 13, 14)),
         ],
-        "quote": "Een tikkeltje gek, lekker anders en vooral uniek! Ik weet de juiste adresjes om jouw fotoshoot compleet te maken.",
         "prices": "thema",
     },
     {
@@ -159,13 +181,16 @@ SERVICES = [
         "desc": "Boudoirfotografie in een ontspannen en veilige omgeving. Stijlvolle, persoonlijke en tijdloze beelden, stap voor stap begeleid. Vanaf € 259,70.",
         "tile": ("boudoirs", 4),
         "tile_text": "Stijlvol, persoonlijk en tijdloos",
-        "hero": None,
-        "lead": "Het gaat niet alleen om de beelden, maar om het gevoel dat je ervaart tijdens de shoot: zelfvertrouwen, intimiteit en puur plezier in het moment.",
-        "gallery": "boudoirs",
-        "about_h": "In een veilige en ontspannen omgeving",
-        "about": [
-            "Ik begeleid je stap voor stap, met oog voor licht, houding en details, zodat je je op je gemak voelt en jezelf kunt zijn.",
-            "Zo ontstaan beelden die persoonlijk, stijlvol en tijdloos zijn: een herinnering aan jouw kracht en schoonheid, precies zoals jij bent.",
+        "cover": ("boudoirs", 0),
+        "lead": "Stijlvolle, persoonlijke en tijdloze beelden, in een ontspannen en veilige omgeving.",
+        "story": [
+            ("media", {"img": ("boudoirs", 1), "side": "right",
+                       "h": "Zelfvertrouwen, intimiteit en puur plezier in het moment", "p": [
+                "Het gaat niet alleen om de beelden, maar om het gevoel dat je ervaart tijdens de shoot.",
+                "In een ontspannen en veilige omgeving begeleid ik je stap voor stap, met oog voor licht, houding en details, zodat je je op je gemak voelt en jezelf kunt zijn.",
+                "Zo ontstaan beelden die persoonlijk, stijlvol en tijdloos zijn: een herinnering aan jouw kracht en schoonheid, precies zoals jij bent.",
+            ]}),
+            ("row", R("boudoirs", 2, 3, 4, 5)),
         ],
         "prices": "boudoir",
     },
@@ -177,13 +202,15 @@ SERVICES = [
         "desc": "Sportfotografie vol kracht, beweging en passie. Dynamische beelden van wedstrijden, teams en sportevenementen. Vraag een offerte aan.",
         "tile": ("sports", 0),
         "tile_text": "Kracht, beweging en passie",
-        "hero": ("sports", 1),
-        "lead": "Sportfotografie gaat voor mij over kracht, beweging en passie.",
-        "gallery": "sports",
-        "about_h": "Het moment waarop alles samenkomt",
-        "about": [
-            "Ik leg die momenten vast waarop alles samenkomt: een sprong, een blik vol focus of een overwinning.",
-            "Dynamisch, energiek en vol karakter, zodat elk beeld de sport en het gevoel echt laat zien.",
+        "cover": ("sports", 0),
+        "lead": "Voor clubs, teams en sportevenementen.",
+        "story": [
+            ("media", {"img": ("sports", 1), "side": "right",
+                       "h": "Sportfotografie gaat voor mij over kracht, beweging en passie", "p": [
+                "Ik leg die momenten vast waarop alles samenkomt: een sprong, een blik vol focus of een overwinning.",
+                "Dynamisch, energiek en vol karakter, zodat elk beeld de sport en het gevoel echt laat zien.",
+            ]}),
+            ("cols", R("sports", 2, 3, 4, 5, 6, 7)),
         ],
         "prices": None,
     },
@@ -195,16 +222,19 @@ SERVICES = [
         "desc": "Uitvaartfotografie met rust, respect en oog voor detail. Sabine Henzing legt een afscheid liefdevol, integer en onopvallend vast. Neem vrijblijvend contact op.",
         "tile": ("uitvaartfotografie", 0),
         "tile_text": "Een liefdevol afscheid, vastgelegd",
-        "hero": None,
+        "cover": ("uitvaartfotografie", 0),
         "lead": "Een liefdevol afscheid, vastgelegd met gevoel.",
-        "gallery": None,
-        "about_h": "Met rust, respect en oog voor detail",
-        "about": [
-            "Een afscheid is een bijzonder en emotioneel moment. Een dag waarop verdriet en liefde samenkomen, waarop herinneringen worden gedeeld en waarop soms de kleinste gebaren het meest betekenen.",
-            "Als uitvaartfotograaf leg ik deze waardevolle momenten op een liefdevolle, integere en onopvallende manier vast. Een troostende hand, een warme omhelzing, een laatste groet of dat ene kleine detail dat zoveel vertelt.",
-            "Met rust, respect en oog voor detail maak ik een blijvende herinnering aan een dag die vaak in een roes voorbijgaat. Want waar woorden soms tekortschieten, kunnen beelden een verhaal blijven vertellen.",
+        "story": [
+            ("band", {"h": "Een afscheid is een bijzonder en emotioneel moment", "p": [
+                "Een dag waarop verdriet en liefde samenkomen, waarop herinneringen worden gedeeld en waarop soms de kleinste gebaren het meest betekenen.",
+                "Als uitvaartfotograaf leg ik deze waardevolle momenten op een liefdevolle, integere en onopvallende manier vast. Een troostende hand, een warme omhelzing, een laatste groet of dat ene kleine detail dat zoveel vertelt.",
+            ]}),
+            ("media", {"img": ("uitvaartfotografie", 1), "side": "left",
+                       "h": "Waar woorden soms tekortschieten, kunnen beelden een verhaal blijven vertellen", "p": [
+                "Met rust, respect en oog voor detail maak ik een blijvende herinnering aan een dag die vaak in een roes voorbijgaat.",
+                "Bij Jammel'S Fotografie draait het niet alleen om het vastleggen van een afscheid, maar vooral om het bewaren van de liefde en herinneringen die blijven.",
+            ]}),
         ],
-        "pair": [("uitvaartfotografie", 0), ("uitvaartfotografie", 1)],
         "cta_h": "Heeft u vragen of bijzondere wensen?",
         "cta_p": "Ieder afscheid is uniek en verdient persoonlijke aandacht. Neem gerust vrijblijvend contact met mij op. Ik luister graag naar uw wensen en denk met liefde, rust en respect met u mee.",
         "cta_btn": "Neem vrijblijvend contact op",
@@ -219,16 +249,21 @@ SERVICES = [
         "desc": "Bedrijfsfotografie en personal branding: portretten, werksituaties en content voor website en social media. Eerlijk, helder en met oog voor detail.",
         "tile": ("samenwerkingen-2", 6),
         "tile_text": "Portretten, werksituaties en content",
-        "hero": ("samenwerkingen-2", 1),
-        "lead": "Ik help bedrijven om zich sterk en professioneel te presenteren met beelden die passen bij wie ze zijn.",
-        "gallery": "samenwerkingen-2",
-        "gallery_limit": 15,
-        "about_h": "Van portretten tot werksituaties",
-        "about": [
-            "Eerlijk, helder en met oog voor detail. Alle foto's worden professioneel nabewerkt en zijn direct te gebruiken voor je website, social media en marketing.",
+        "cover": ("samenwerkingen-2", 0),
+        "lead": "Portretten, werksituaties en content voor je website en social media.",
+        "story": [
+            ("media", {"img": ("samenwerkingen-2", 1), "side": "right",
+                       "h": "Ik help bedrijven om zich sterk en professioneel te presenteren met beelden die passen bij wie ze zijn", "p": [
+                "Alle foto's worden professioneel nabewerkt en zijn direct te gebruiken voor je website, social media en marketing.",
+            ]}),
+            ("row", R("samenwerkingen-2", 2, 3, 4, 5, 6, 7)),
+            ("media", {"img": ("samenwerkingen-2", 8), "side": "left",
+                       "h": "Van portretten tot werksituaties", "p": [
+                "Eerlijk, helder en met oog voor detail.",
+            ], "list": ["Bedrijfsreportages", "Personal branding", "Portretten van medewerkers", "Content voor websites en social media", "Evenementen en zakelijke bijeenkomsten"]}),
+            ("row", R("samenwerkingen-2", 9, 10, 11, 12, 13, 14)),
+            ("logos", {"h": "Samenwerkingen"}),
         ],
-        "list": ["Bedrijfsreportages", "Personal branding", "Portretten van medewerkers", "Content voor websites en social media", "Evenementen en zakelijke bijeenkomsten"],
-        "partners": True,
         "prices": "bedrijf",
     },
 ]
@@ -549,37 +584,10 @@ def page(p, path, title, desc, body, current="", extra_head="", og_image=None, b
 # ---------------------------------------------------------------- homepage
 HERO_TITLE = "Fotografie met oog voor detail, emotie en bijzondere verhalen"
 HERO_LEAD = f"Van liefdevolle bruiloften en bruisende evenementen tot persoonlijke portretten in mijn fotostudio in {SITE['city']}."
-VARIANTS = {"a": "Foto met tekstpaneel", "b": "Gesplitst", "c": "Volledig scherm"}
 
-
-def hero_html(variant, p):
-    if variant == "a":
-        return f"""<section class="hero-a" aria-labelledby="hero-title">
-  <figure class="hero-a-photo">{img_tag(p, im("weddings", 8), sizes="100vw", eager=True)}</figure>
-  <div class="wrap">
-    <div class="hero-a-panel">
-      <h1 class="h1" id="hero-title">{HERO_TITLE}</h1>
-      <p class="text-l">{HERO_LEAD}</p>
-      <a class="btn" href="{p}contact/">Plan een kennismaking</a>
-    </div>
-  </div>
-</section>
-"""
-    if variant == "b":
-        return f"""<section class="hero-b" aria-labelledby="hero-title">
-  <div class="hero-b-body">
-    <div class="hero-b-inner">
-      <p class="eyebrow">Fotograaf in {SITE["city"]}</p>
-      <h1 class="h1" id="hero-title">{HERO_TITLE}</h1>
-      <p class="text-l">{HERO_LEAD}</p>
-      <a class="btn btn--light" href="{p}contact/">Plan een kennismaking</a>
-    </div>
-  </div>
-  <figure class="hero-b-photo">{img_tag(p, im("home", 0), sizes="(max-width: 760px) 100vw, 60vw", eager=True)}</figure>
-</section>
-"""
-    if variant == "c":
-        return f"""<section class="hero-c" aria-labelledby="hero-title">
+def hero_html(p):
+    """Homepage-hero (was variant C): foto op volledig scherm, menu erover, groot wit logo."""
+    return f"""<section class="hero-c" aria-labelledby="hero-title">
   <figure class="hero-c-photo">{img_tag(p, im("home", 0), sizes="100vw", eager=True)}</figure>
   <div class="wrap hero-c-body">
     <div class="hero-c-logo" aria-hidden="true">{LOGO_USE}</div>
@@ -590,20 +598,10 @@ def hero_html(variant, p):
   </div>
 </section>
 """
-    return hero_html("a", p)
 
 
-def variant_switch(current):
-    aria = ' aria-current="page"'
-    links = "".join(
-        f'<a href="../{k}/" title="{e(v)}"{aria if k == current else ""}>{k.upper()}</a>'
-        for k, v in VARIANTS.items()
-    )
-    return f'<nav class="variant-switch" aria-label="Hero-varianten"><span>Hero-variant</span>{links}<em>{e(VARIANTS[current])}</em></nav>'
-
-
-def build_home(variant=None):
-    p = "" if variant is None else "../../"
+def build_home():
+    p = ""
     tiles = "\n".join(
         f"""<a class="tile" href="{p}{s["slug"]}/" data-reveal>
   <figure>{img_tag(p, im(*s["tile"]), sizes="(max-width: 600px) 68vw, (max-width: 960px) 46vw, 23vw")}</figure>
@@ -613,8 +611,6 @@ def build_home(variant=None):
         for s in SERVICES
     )
     mosaic_imgs = [("weddings", 12), ("events", 6), ("weddings", 5), ("home", 4), ("weddings", 8), ("home", 9), ("portfolio", 6)]
-    if variant in ("a", None):
-        mosaic_imgs[4] = ("weddings", 13)
     mosaic = "\n".join(
         f'<figure class="m{i + 1}">{img_tag(p, im(*x), sizes="(max-width: 760px) 50vw, 40vw")}</figure>'
         for i, x in enumerate(mosaic_imgs)
@@ -630,7 +626,7 @@ def build_home(variant=None):
         f'<a href="{p}prijzen/#{slug}"><span class="price-from">Vanaf</span><span class="price">{price}</span><span class="h3">{e(n)}</span></a>'
         for n, price, slug in teaser
     )
-    body = hero_html(variant, p) + f"""
+    body = hero_html(p) + f"""
 <section class="section section--tight" aria-labelledby="welkom-title">
   <div class="wrap intro">
     <h2 class="h2" id="welkom-title" data-reveal>Welkom bij Jammel'S</h2>
@@ -717,9 +713,8 @@ def build_home(variant=None):
     html = page(p, "/", "Fotograaf in Wassenaar | Jammel'S Fotografie, Sabine Henzing",
                 "Bruiloft-, portret-, event- en bedrijfsfotografie door Sabine Henzing, met een eigen fotostudio in Wassenaar. Puur, spontaan en vol emotie. Plan een kennismaking.",
                 body, current="home", extra_head=schema_business(p),
-                body_class={"c": "has-hero-overlay"}.get(variant, ""),
-                after_body=variant_switch(variant) if variant else "")
-    write("index.html" if variant is None else f"varianten/{variant}/index.html", html)
+                body_class="has-hero-overlay hide-header-logo")
+    write("index.html", html)
 
 
 def partner_logos(p):
@@ -734,90 +729,113 @@ def partner_logos(p):
 
 
 # ---------------------------------------------------------------- dienstpagina
+def zoom(p, image, sizes):
+    return f'<button type="button" class="zoom" data-full="{full_src(p, image)}" aria-label="Vergroot foto: {e(image["alt"])}">{img_tag(p, image, sizes=sizes)}</button>'
+
+
+def story_block(p, kind, data, n):
+    """Eén blok uit het verhaal van een dienstpagina."""
+    hid = f"blok-{n}"
+    if kind == "media":
+        image = im(*data["img"])
+        portrait = image["h"] > image["w"]
+        paras = "".join(f"<p>{e(t)}</p>" for t in data.get("p", []))
+        lst = ""
+        if data.get("list"):
+            lst = '<ul class="list-plain" role="list">' + "".join(f"<li>{e(x)}</li>" for x in data["list"]) + "</ul>"
+        cls = "story-media" + (" story-media--left" if data.get("side") == "left" else "") + (" is-portrait" if portrait else "")
+        hcls = "h1" if data.get("big") else "h2"
+        return f"""<section class="story-block" aria-labelledby="{hid}">
+  <div class="wrap {cls}">
+    <figure class="story-media-img" data-reveal>{img_tag(p, image, sizes="(max-width: 760px) 100vw, 46vw")}</figure>
+    <div class="story-media-body" data-reveal>
+      <h2 class="{hcls}" id="{hid}">{e(data["h"])}</h2>
+      {paras}{lst}
+    </div>
+  </div>
+</section>"""
+    if kind == "row":
+        imgs = [im(*x) for x in data]
+        tall = all(i["h"] > i["w"] for i in imgs)
+        cols = 3 if len(imgs) in (3, 6) else 4
+        btns = "\n".join(zoom(p, i, f"(max-width: 760px) 50vw, {round(100 / cols)}vw") for i in imgs)
+        return f"""<section class="story-block story-block--photos" aria-label="Foto's">
+  <div class="wrap story-row story-row--{cols}{" is-portrait" if tall else ""}">
+{btns}
+  </div>
+</section>"""
+    if kind in ("cols", "gallery"):
+        btns = "\n".join(zoom(p, im(*x), "(max-width: 760px) 50vw, 33vw") for x in data)
+        return f"""<section class="story-block story-block--photos" aria-label="Foto's">
+  <div class="wrap gallery">
+{btns}
+  </div>
+</section>"""
+    if kind == "band":
+        paras = "".join(f"<p>{e(t)}</p>" for t in data["p"])
+        return f"""<section class="story-block story-band" aria-labelledby="{hid}">
+  <div class="wrap story-band-inner" data-reveal>
+    <h2 class="h2" id="{hid}">{e(data["h"])}</h2>
+    {paras}
+  </div>
+</section>"""
+    if kind == "wide":
+        return f"""<section class="story-block story-block--photos" aria-label="Foto">
+  <div class="wrap story-wide">{zoom(p, im(*data), "(max-width: 1300px) 100vw, 1250px")}</div>
+</section>"""
+    if kind == "trio":
+        figs = "\n".join(f"<figure>{img_tag(p, im(*x), sizes='(max-width: 760px) 40vw, 22vw')}</figure>" for x in data["imgs"])
+        return f"""<section class="story-block" aria-labelledby="{hid}">
+  <div class="wrap story-trio">
+    <div class="story-trio-body" data-reveal>
+      <h2 class="h2" id="{hid}">{e(data["h"])}</h2>
+      <blockquote class="quote"><p>{e(data["quote"])}</p><footer>Sabine</footer></blockquote>
+      <a class="link link-arrow" href="{p}contact/">Plan een kennismaking</a>
+    </div>
+    <div class="story-trio-imgs">
+{figs}
+    </div>
+  </div>
+</section>"""
+    if kind == "logos":
+        return f"""<section class="story-block" aria-labelledby="{hid}">
+  <div class="wrap">
+    <div class="section-head"><h2 class="h2" id="{hid}">{e(data["h"])}</h2></div>
+    {partner_logos(p)}
+  </div>
+</section>"""
+    raise ValueError(kind)
+
+
 def build_service(s):
     p = "../"
     slug = s["slug"]
     crumbs = f"""<ol class="crumbs" role="list"><li><a href="{p}">Home</a></li><li><a href="{p}#fotografie">Fotografie</a></li><li aria-current="page">{e(s["h1"])}</li></ol>"""
-    hero_media = ""
-    if s.get("hero"):
-        hero_media = f'<figure class="page-hero-media">{img_tag(p, im(*s["hero"]), sizes="(max-width: 1300px) 100vw, 1250px", eager=True)}</figure>'
     cta_label = s.get("cta_btn", "Plan een kennismaking")
-    head = f"""<section class="page-hero" aria-labelledby="page-title">
-  <div class="wrap">
+    lead = f'<p class="text-l">{e(s["lead"])}</p>' if s.get("lead") else ""
+    head = f"""<section class="cover" aria-labelledby="page-title">
+  <figure class="cover-photo">{img_tag(p, im(*s["cover"]), sizes="100vw", eager=True)}</figure>
+  <div class="wrap cover-body">
     {crumbs}
-    <div class="page-hero-grid">
-      <h1 class="h1" id="page-title">{e(s["h1"])}</h1>
-      <div class="lead">
-        <p class="text-l">{e(s["lead"])}</p>
-        <a class="btn" href="{p}contact/">{e(cta_label)}</a>
-      </div>
-    </div>
-    {hero_media}
+    <h1 class="h1" id="page-title">{e(s["h1"])}</h1>
+    {lead}
+    <a class="btn btn--light" href="{p}contact/">{e(cta_label)}</a>
   </div>
 </section>"""
 
-    gallery = ""
-    if s.get("gallery"):
-        key = s["gallery"]
-        n = s.get("gallery_limit", len(IMAGES[key]))
-        skip = s["hero"][1] if s.get("hero") and s["hero"][0] == key else None
-        btns = []
-        for i in range(n):
-            if i == skip:
-                continue
-            image = im(key, i)
-            btns.append(f'<button type="button" data-full="{full_src(p, image)}" aria-label="Vergroot foto: {e(image["alt"])}">{img_tag(p, image, sizes="(max-width: 600px) 50vw, 33vw")}</button>')
-        gallery = f"""<section class="section section--tight" aria-label="Galerij {e(s["h1"].lower())}">
-  <div class="wrap">
-    <div class="gallery">
-{chr(10).join(btns)}
-    </div>
-  </div>
-</section>"""
-
-    # aanpak
-    paras = "\n".join(f"<p>{e(t)}</p>" for t in s["about"])
-    extra = ""
-    if s.get("list"):
-        extra += '<ul class="list-plain" role="list">' + "".join(f"<li>{e(x)}</li>" for x in s["list"]) + "</ul>"
-    if s.get("quote"):
-        extra += f'<blockquote class="quote"><p>{e(s["quote"])}</p><footer>Sabine</footer></blockquote>'
-    side = ""
-    if s.get("pair"):
-        side = '<div class="media-pair">' + "".join(f"<figure>{img_tag(p, im(*x), sizes='(max-width: 760px) 50vw, 20vw')}</figure>" for x in s["pair"]) + "</div>"
-    about = f"""<section class="section{"" if s.get("gallery") else " section--tight"}" aria-labelledby="aanpak-title">
-  <div class="wrap split">
-    <div class="flow" style="--flow: var(--space-l)" data-reveal>
-      <h2 class="h2" id="aanpak-title">{e(s["about_h"])}</h2>
-      {side}
-    </div>
-    <div class="body" data-reveal>
-      {paras}
-      {extra}
-    </div>
-  </div>
-</section>"""
-
-    partners = ""
-    if s.get("partners"):
-        partners = f"""<section class="section section--tight section--surface" aria-labelledby="partners-title">
-  <div class="wrap">
-    <div class="section-head"><h2 class="h2" id="partners-title">Samenwerkingen</h2></div>
-    {partner_logos(p)}
-  </div>
-</section>"""
+    story = '<div class="story">\n' + "\n".join(story_block(p, k, d, i + 1) for i, (k, d) in enumerate(s["story"])) + "\n</div>"
 
     prices = ""
     if s.get("prices"):
         pr = PRICES[s["prices"]]
         cards = "\n".join(price_card(x) for x in pr["items"])
-        prices = f"""<section class="section{" section--surface" if not s.get("partners") else ""}" aria-labelledby="prijs-title">
+        prices = f"""<section class="section section--surface" aria-labelledby="prijs-title">
   <div class="wrap">
     <div class="section-head section-head--split">
       <h2 class="h2" id="prijs-title">Prijzen {e(pr["title"].lower())}</h2>
       <a class="link link-arrow" href="{p}prijzen/">Alle prijzen</a>
     </div>
-    <div class="price-grid">
+    <div class="price-grid n{len(pr["items"])}">
 {cards}
     </div>
     <p class="price-note">Prijzen zijn inclusief btw, tenzij anders vermeld. Voor maatwerk en speciale wensen maak ik graag een vrijblijvende offerte.</p>
@@ -848,10 +866,11 @@ def build_service(s):
         btn_primary="Stuur een WhatsApp",
     )
 
-    body = "\n".join(x for x in [head, gallery, about, partners, prices, album, other, cta] if x)
-    og = IMAGES[s["tile"][0]][s["tile"][1]][0]
+    body = "\n".join(x for x in [head, story, prices, album, other, cta] if x)
+    og = IMAGES[s["cover"][0]][s["cover"][1]][0]
     html = page(p, f"/{slug}/", s["title"], s["desc"], body, current=slug,
-                extra_head=schema_crumbs([("Home", "/"), (s["h1"], f"/{slug}/")]), og_image=og)
+                extra_head=schema_crumbs([("Home", "/"), (s["h1"], f"/{slug}/")]), og_image=og,
+                body_class="has-hero-overlay")
     write(f"{slug}/index.html", html)
 
 
@@ -1059,7 +1078,7 @@ def lightbox():
 
 
 def write(rel, html):
-    if 'class="gallery"' in html:
+    if 'data-full=' in html:
         html = html.replace("</main>", lightbox() + "\n</main>")
     path = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -1083,8 +1102,6 @@ def build_meta():
 
 if __name__ == "__main__":
     build_home()
-    for v in VARIANTS:
-        build_home(v)
     for s in SERVICES:
         build_service(s)
     build_prices()
