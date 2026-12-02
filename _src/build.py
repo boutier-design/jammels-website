@@ -61,6 +61,7 @@ PARTNERS = [  # (index op samenwerkingen-2, naam, link)
     (23, "Leiden Inside", "https://www.diegoontdekt.nl/leiden-inside"),
     (24, "Valken '68", "https://www.valken68.nl"),
     (25, "Perry Sport", "https://www.facebook.com/perrysport/photos"),
+    ("boutio.svg", "Boutio", "https://boutio.nl"),  # eigen bestand in assets/img, geen beeld van de oude site
 ]
 
 
@@ -720,7 +721,10 @@ def build_home():
 def partner_logos(p):
     items = []
     for idx, name, link in PARTNERS:
-        tag = img_tag(p, im("samenwerkingen-2", idx), sizes="160px", alt=f"Logo {name}")
+        if isinstance(idx, str):
+            tag = f'<img src="{p}assets/img/{idx}" width="610" height="159" alt="Logo {e(name)}" loading="lazy" decoding="async">'
+        else:
+            tag = img_tag(p, im("samenwerkingen-2", idx), sizes="160px", alt=f"Logo {name}")
         if link:
             items.append(f'<li><a href="{link}" rel="noopener" title="{e(name)}">{tag}</a></li>')
         else:

@@ -213,6 +213,7 @@ p, li { text-wrap: pretty; }
 .logos a[href]:hover { border-color: var(--brand); }
 .logos img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(1); opacity: .85; transition: filter .2s, opacity .2s; }
 .logos a[href]:hover img { filter: none; opacity: 1; }
+.logos img[src$=".svg"] { padding-inline: 8%; } /* brede woordmerken (Boutio) optisch even groot als de rest */
 @media (max-width: 960px) { .logos li { flex-basis: calc((100% - 3 * var(--space-s)) / 4); } }
 @media (max-width: 600px) { .logos { gap: var(--space-xs); } .logos li { flex-basis: calc((100% - 2 * var(--space-xs)) / 3); } .logos a { padding: 0.6rem; } }
 
